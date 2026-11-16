@@ -21,7 +21,7 @@ and light halves. To install a rice by hand, follow the Setup section in its REA
 
 ## How it is built
 
-Nothing on the page is typed in by hand. `build.py` reads the sibling `cosmic-*-theme` repositories (the name, tagline and pairing from each README, the palette table, the Firefox add-on link, and the dark or light mode from `scripts/switch.sh`), makes 960 px JPEG thumbnails of each screenshot with ImageMagick, and writes `index.html`.
+Nothing on the page is typed in by hand. `build.py` reads the sibling `cosmic-*-theme` repositories (the name, tagline and pairing from each README, the palette table, the Firefox add-on link, and the dark or light mode from `rice.toml`), makes 960 px JPEG thumbnails of each screenshot with ImageMagick, and writes `index.html`.
 
 ```sh
 python3 build.py          # rebuild after changing a rice

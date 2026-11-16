@@ -2,7 +2,7 @@
 """Build the COSMIC rices gallery from the sibling cosmic-*-theme repos.
 
 Reads each rice's README (title, tagline, pair, palette table, Firefox add-on)
-and scripts/switch.sh (MODE), makes small screenshot thumbnails, and writes
+and rice.toml (mode), makes small screenshot thumbnails, and writes
 index.html. Nothing is typed in by hand: re-run after changing a rice.
 
   python3 build.py            # rebuild data, thumbnails and index.html
@@ -13,6 +13,7 @@ import json
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -48,7 +49,7 @@ def rice(repo: Path) -> dict:
     readme = (repo / "README.md").read_text()
     head = readme.split("## Palette", 1)[0]
     name = re.search(r"^# COSMIC · (.+)$", readme, re.M).group(1).strip()
-    mode = re.search(r'^MODE="(dark|light)"', (repo / "scripts/switch.sh").read_text(), re.M).group(1)
+    mode = tomllib.loads((repo / "rice.toml").read_text())["mode"]
     pair = next((p for p in PAIR.findall(head) if p != repo.name), None)
     # tagline: the first plain paragraph after the palette image, up to the colon
     para = ""
@@ -96,7 +97,7 @@ def rice(repo: Path) -> dict:
 
 
 def collect() -> list[dict]:
-    rices = [rice(p) for p in sorted(REPOS.glob("cosmic-*-theme")) if (p / "scripts/switch.sh").is_file()]
+    rices = [rice(p) for p in sorted(REPOS.glob("cosmic-*-theme")) if (p / "rice.toml").is_file()]
     by = {r["repo"]: r for r in rices}
     for r in rices:  # pairing is symmetric: fill a missing side from the other
         if not r["pair"]:
